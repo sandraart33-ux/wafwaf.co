@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WafWaf.Co — Dog accessories, charms, harnesses, Matcha Latte Series, and pet-friendly Bangkok cafe notes." />
+  <title>WafWaf.Co</title>
+  <style>
+    :root {
+      --cream: #FDF9F0;
+      --ink: #2A2421;
+      --muted: #5C534E;
+      --line: #2A2421;
+      --font-mono: "Courier New", Courier, "Lucida Console", Monaco, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      background-color: var(--cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-weight: 700; letter-spacing: 0; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.85rem; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-12 { margin-bottom: 12px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { height: 54px; width: auto; object-fit: contain; }
+    .logo-word { height: 44px; width: auto; object-fit: contain; }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; }
+    .nav-links a { text-decoration: none; color: var(--ink); }
+    .nav-links a:hover, .nav-links a:focus-visible { text-decoration: underline; }
+
+    .ig-pill, .music-btn {
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .ig-pill:hover, .music-btn:hover,
+    .ig-pill:focus-visible, .music-btn:focus-visible {
+      background: var(--ink);
+      color: var(--cream);
+      outline: none;
+    }
+
+    .hero { padding: 76px 0 68px; border-bottom: 1px solid var(--line); text-align: center; }
+    .hero-inner { max-width: 680px; margin: 0 auto; }
+
+    .badge { display: inline-block; border: 1px solid var(--line); font-size: 0.78rem; padding: 4px 10px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 0.98rem; margin-bottom: 22px; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .btn-row-start { justify-content: flex-start; align-items: center; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .btn-primary { background: var(--ink); color: var(--cream); }
+
+    section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 6px; }
+    .section-head p { color: var(--muted); max-width: 720px; font-size: 0.92rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+    .card { background: var(--cream); padding: 18px; border: 1px solid var(--line); }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .photo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .tag { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border: 1px solid var(--line); margin-bottom: 8px; }
+
+    .charm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 18px; }
+    .charm-card { padding: 12px; text-align: center; border: 1px solid var(--line); }
+    .charm-card img { width: 92px; height: 92px; object-fit: contain; margin-bottom: 8px; }
+    .charm-card strong { display: block; font-size: 0.82rem; }
+
+    .review-card { padding: 14px; text-align: center; }
+    .review-card .photo-frame { aspect-ratio: 1 / 1; padding: 0; }
+    .review-card .photo-frame img { object-fit: cover; }
+
+    .customizer { padding: 24px; margin-top: 28px; border: 1px solid var(--line); }
+    .field-label { display: block; font-size: 0.85rem; margin-top: 14px; margin-bottom: 6px; }
+
+    .text-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .pill-group, .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+    .pill {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .pill.active { background: var(--ink); color: var(--cream); }
+    .preview-box { padding: 14px; border: 1px dashed var(--line); font-size: 0.88rem; }
+    .copy-status { margin-left: 8px; font-size: 0.85rem; color: var(--muted); }
+
+    .expo-banner { padding: 28px; border: 1px solid var(--line); }
+    .cafe-meta { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+
+    footer { border-top: 1px solid var(--line); padding: 36px 0; text-align: center; font-size: 0.85rem; }
+    .footer-logos { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+    .footer-logos img.logo-icon { height: 50px; }
+    .footer-logos img.logo-word { height: 40px; }
+    .footer-ig { display: inline-block; margin-top: 8px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <audio id="lofiAudio" src="audio.mp3" loop preload="metadata" aria-label="Soft lo-fi background beat" aria-describedby="lofiAudioDesc"></audio>
+  <p id="lofiAudioDesc" class="sr-only">Background audio track: soft lo-fi beat for WafWaf.Co, toggled with the Play Lofi button in the header.</p>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="WafWaf.Co Home">
+        <img class="logo-icon" src="logoface.png" alt="WafWaf.Co watercolor dog face emblem" />
+        <img class="logo-word" src="logoname.png" alt="WafWaf.Co wordmark logo" />
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#pet-wear">Pet-Wear</a>
+          <a href="#charms">Charms</a>
+          <a href="#expo">Matcha Series</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#extras">Extras</a>
+          <a href="#cafes">Cafes</a>
+        </nav>
+        <button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Play Lofi — Soft lo-fi beat background music">Play Lofi</button>
+        <a class="ig-pill" href="https://www.instagram.com/wafwaf.co?evlk=MTNub2c1MHBoemY3NA==" target="_blank" rel="noopener noreferrer">@wafwaf.co</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="badge">WafWaf.Co</span>
+        <h1>Cafe-Hopping Dog Accessories</h1>
+        <p>Hand-drawn and watercolor-painted charms, harnesses, collars, scarves, and necklaces by Sandra Wu.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#charms">Build a Necklace</a>
+          <a class="btn" href="https://www.instagram.com/wafwaf.co?evlk=MTNub2c1MHBoemY3NA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About Us</h2>
+          <p>Started in Bangkok with Waffle, created by Kate and Sandra in Taipei.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Our Story</h3>
+            <p class="muted">WafWaf.co connects pawrents who love sharing slow café dates and everyday moments with their pups.</p>
+          </div>
+          <div class="card">
+            <h3>Watercolor Craft</h3>
+            <p class="muted">Every print and charm is hand-drawn and painted in watercolor by Sandra Wu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pet-wear">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pet-Wear</h2>
+          <p>Cafe-Hopping Collection &amp; regular handmade wear.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="photo-frame"><img src="harness.png" alt="Cafe-Hopping Harness with matching leash and adjustable straps" loading="lazy" /></div>
+            <span class="tag">Limited Edition</span>
+            <h3>Cafe-Hopping Harness</h3>
+            <p class="small muted">Includes matching leash and adjustable neck and belly straps.</p>
+          </div>
+          <div class="card">
+            <div class="photo-frame"><img src="collar.png" alt="Cafe-Hopping Collar with 45 cm neck rope" loading="lazy" /></div>
+            <span class="tag">Limited Edition</span>
+            <h3>Cafe-Hopping Collar</h3>
+            <p class="small muted">45 cm neck rope (can be tied tighter for smaller necks); fits 1–2 charms.</p>
+          </div>
+          <div class="card">
+            <div class="photo-frame"><img src="scarf.png" alt="Classic Cafe-Hopping Scarf for dogs" loading="lazy" /></div>
+            <span class="tag">Limited Edition</span>
+            <h3>Classic Cafe-Hopping Scarf</h3>
+            <p class="small muted">45 cm around the neck (can be folded for smaller necks).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="charms">
+      <div class="container">
+        <div class="section-head">
+          <h2>Necklaces &amp; Charms</h2>
+          <p>Collection editions, personalized charms, and A–Z name necklaces.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="photo-frame"><img src="sunsetnecklace.png" alt="Gelato Sunset Delight Necklace" loading="lazy" /></div>
+            <span class="tag">Collection Edition</span>
+            <h3>Gelato Sunset Delight Necklace</h3>
+          </div>
+          <div class="card">
+            <div class="photo-frame"><img src="princessnecklace.png" alt="Princess Patisserie Necklace" loading="lazy" /></div>
+            <span class="tag">Collection Edition</span>
+            <h3>Princess Patisserie Necklace</h3>
+          </div>
+          <div class="card">
+            <div class="photo-frame"><img src="lavendernecklace.png" alt="Lavender Afternoon Tea Necklace" loading="lazy" /></div>
+            <span class="tag">Collection Edition</span>
+            <h3>Lavender Afternoon Tea</h3>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 40px; font-size: 1.35rem;">Cafe-Hopping Charms</h3>
+        <div class="charm-grid" id="charmGallery"></div>
+
+        <div class="customizer">
+          <h3>Necklace Builder</h3>
+          <p class="muted small">Max 3 charms. A–Z name letters in Mint Green, Baby Pink, or White with gold metallic touch.</p>
+
+          <label class="field-label" for="petNameInput">Custom Name (A–Z)</label>
+          <input type="text" id="petNameInput" class="text-input" placeholder="WAFFLE" maxlength="12" autocomplete="off" />
+
+          <div class="pill-group" id="colorPills" role="group" aria-label="Letter finish">
+            <button type="button" class="pill active" data-color="Mint Green + Gold" aria-pressed="true">Mint Green + Gold</button>
+            <button type="button" class="pill" data-color="Baby Pink + Gold" aria-pressed="false">Baby Pink + Gold</button>
+            <button type="button" class="pill" data-color="White + Gold" aria-pressed="false">White + Gold</button>
+          </div>
+
+          <div class="pill-group" id="charmPills" role="group" aria-label="Charms">
+            <button type="button" class="pill" data-charm="Waffle the CEO" aria-pressed="false">Waffle the CEO</button>
+            <button type="button" class="pill" data-charm="WAFWAF Scone" aria-pressed="false">WAFWAF Scone</button>
+            <button type="button" class="pill" data-charm="Strawberry Shortcake" aria-pressed="false">Strawberry Shortcake</button>
+            <button type="button" class="pill" data-charm="Corgi Loaf" aria-pressed="false">Corgi Loaf</button>
+            <button type="button" class="pill" data-charm="Classic Croissant" aria-pressed="false">Classic Croissant</button>
+            <button type="button" class="pill" data-charm="Melon Macaron" aria-pressed="false">Melon Macaron</button>
+            <button type="button" class="pill" data-charm="Dachshund Pretzel" aria-pressed="false">Dachshund Pretzel</button>
+          </div>
+
+          <div class="preview-box" id="builderPreview">Selected: Mint Green + Gold | Charms (0/3): None selected</div>
+          <div class="mt-12 btn-row btn-row-start">
+            <button type="button" class="btn btn-primary" id="copyOrderBtn">Copy Selection</button>
+            <button type="button" class="btn" id="resetBuilderBtn">Reset</button>
+            <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expo">
+      <div class="container">
+        <div class="expo-banner">
+          <span class="tag">Furrday Official Collab</span>
+          <h2>Matcha Latte Series</h2>
+          <div class="grid-2 mt-12 mb-12">
+            <div class="card">
+              <div class="photo-frame"><img src="matchacolab.png" alt="Set 1 Matcha Latte Series bundle: necklace and 1 Furrday Pet Parfum" loading="lazy" /></div>
+              <h3>Set 1</h3>
+              <p class="small muted mt-8">Bundle set: Necklace and 1 Furrday Pet Parfum</p>
+            </div>
+            <div class="card">
+              <div class="photo-frame"><img src="matchacolab2.png" alt="Set 2 Matcha Charm Bar bundle: collar and 2 Furrday Pet Parfum" loading="lazy" /></div>
+              <h3>Set 2</h3>
+              <p class="small muted mt-8">Bundle set: Collar and 2 Furrday Pet Parfum</p>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="photo-frame"><img src="matchanecklace.png" alt="Matcha Series Necklace watercolor product photo" loading="lazy" /></div>
+              <h3>Matcha Series Necklace</h3>
+              <p class="small muted">Pink Chawan &amp; Chasen, Matcha Girlie, Ume the Dachshund, Iced Matcha Latte.</p>
+            </div>
+            <div class="card">
+              <div class="photo-frame"><img src="4in1perfum.png" alt="4-in-1 Essential Parfum in Sweet Fleur and Tropical Mimosa" loading="lazy" /></div>
+              <h3>4-in-1 Essential Parfum</h3>
+              <p class="small muted">Sweet Fleur &amp; Tropical Mimosa.</p>
+            </div>
+            <div class="card">
+              <div class="photo-frame"><img src="matchacharms.png" alt="Matcha Charm Bar watercolor charm lineup" loading="lazy" /></div>
+              <h3>Matcha Charm Bar</h3>
+              <p class="small muted">Mix-and-match charms from the Matcha Latte collaboration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head"><h2>Customer Reviews</h2></div>
+        <div class="grid-3" id="reviewGrid"></div>
+      </div>
+    </section>
+
+    <section id="extras">
+      <div class="container">
+        <div class="section-head"><h2>Other Products</h2></div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="photo-frame"><img src="journalbook.png" alt="Cafe-Hopping Pet Journal with waterproof cover" loading="lazy" /></div>
+            <span class="tag">Limited</span>
+            <h3>Cafe-Hopping Pet Journal</h3>
+            <p class="small muted">25 café review logs, waterproof cover, full-color pages.</p>
+          </div>
+          <div class="card">
+            <div class="photo-frame"><img src="mug.jpg" alt="Cafe-Hopping ceramic mug" loading="lazy" /></div>
+            <h3>Cafe-Hopping Mugs</h3>
+          </div>
+          <div class="card">
+            <div class="photo-frame"><img src="postcard.png" alt="WafWaf.Co stationery postcards and stickers" loading="lazy" /></div>
+            <h3>Stationery</h3>
+            <p class="small muted">Postcards and stickers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cafes">
+      <div class="container">
+        <div class="section-head"><h2>WAF’s Recommendations</h2></div>
+        <div class="filters" id="cafeFilters" role="group" aria-label="Filter cafes"></div>
+        <div class="grid-3" id="cafeGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logos">
+        <img class="logo-icon" src="logoface.png" alt="WafWaf.Co watercolor dog face emblem" />
+        <img class="logo-word" src="logoname.png" alt="WafWaf.Co wordmark logo" />
+      </div>
+      <p>Bangkok &amp; Taipei • Artwork by Sandra Wu</p>
+      <a class="footer-ig" href="https://www.instagram.com/wafwaf.co?evlk=MTNub2c1MHBoemY3NA==" target="_blank" rel="noopener noreferrer">@wafwaf.co</a>
+    </div>
+  </footer>
+
+  <script>
+    const lofiAudio = document.getElementById("lofiAudio");
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.addEventListener("click", async () => {
+      if (lofiAudio.paused) {
+        try {
+          await lofiAudio.play();
+          musicBtn.textContent = "Pause Lofi";
+          musicBtn.setAttribute("aria-pressed", "true");
+          musicBtn.setAttribute("aria-label", "Pause Lofi — Soft lo-fi beat background music");
+        } catch {
+          musicBtn.textContent = "Audio Unavailable";
+          musicBtn.setAttribute("aria-pressed", "false");
+          musicBtn.setAttribute("aria-label", "Audio Unavailable — Soft lo-fi beat background music");
+        }
+      } else {
+        lofiAudio.pause();
+        musicBtn.textContent = "Play Lofi";
+        musicBtn.setAttribute("aria-pressed", "false");
+        musicBtn.setAttribute("aria-label", "Play Lofi — Soft lo-fi beat background music");
+      }
+    });
+
+    const charms = [
+      { name: "WAFWAF Scone", file: "scone.png", size: "3 cm" },
+      { name: "Waffle the CEO", file: "wafceo.png", size: "3 cm" },
+      { name: "Strawberry Shortcake", file: "strawberrycake.png", size: "3 cm" },
+      { name: "Corgi Loaf", file: "corgi.png", size: "3 cm" },
+      { name: "Chocolate Chip Cookie", file: "cookie.png", size: "2 cm" },
+      { name: "Breakfast Waffle", file: "waffle.png", size: "2 cm" },
+      { name: "Sprinkle Donut", file: "donut.png", size: "2 cm" },
+      { name: "Butter Pancake", file: "pancake.png", size: "2 cm" },
+      { name: "Fresh Strawberry", file: "strawberry.png", size: "2 cm" },
+      { name: "Classic Croissant", file: "croissant.png", size: "2 cm" },
+      { name: "Blueberry Cheesecake", file: "blueberrycheesecake.png", size: "2 cm" },
+      { name: "Melon Macaron", file: "macaroon.png", size: "2 cm" },
+      { name: "Crispy Churros", file: "churros.png", size: "2 cm" },
+      { name: "Dachshund Pretzel", file: "pretzle.png", size: "2 cm" },
+      { name: "Cupcake", file: "cupcake.png", size: "2 cm" },
+      { name: "Chocolate Roll", file: "chocolateroll.png", size: "2 cm" },
+      { name: "Melon Bun", file: "melonbun.png", size: "2 cm" },
+      { name: "Blueberry", file: "blueberry.png", size: "2 cm" },
+      { name: "Banana", file: "banana.png", size: "2 cm" }
+    ];
+
+    document.getElementById("charmGallery").innerHTML = charms
+      .map((c) => `
+        <div class="charm-card">
+          <img src="${c.file}" alt="${c.name} watercolor charm (${c.size})" loading="lazy" />
+          <strong>${c.name}</strong>
+          <span class="muted small">${c.size}</span>
+        </div>
+      `)
+      .join("");
+
+    const DEFAULT_COLOR = "Mint Green + Gold";
+    let selectedColor = DEFAULT_COLOR;
+    const selectedCharms = [];
+    const preview = document.getElementById("builderPreview");
+    const petNameInput = document.getElementById("petNameInput");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+    const resetBuilderBtn = document.getElementById("resetBuilderBtn");
+    const copyStatus = document.getElementById("copyStatus");
+    const colorPills = [...document.querySelectorAll("#colorPills .pill")];
+    const charmPills = [...document.querySelectorAll("#charmPills .pill")];
+
+    const sanitizeName = (v) => v.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 12);
+
+    function getBuilderSummary() {
+      const name = sanitizeName(petNameInput.value);
+      const charmsText = selectedCharms.length ? selectedCharms.join(", ") : "None selected";
+      return `Selected: ${selectedColor}${name ? ` | Name: ${name}` : ""} | Charms (${selectedCharms.length}/3): ${charmsText}`;
+    }
+
+    function renderPreview(note = "") {
+      preview.textContent = getBuilderSummary();
+      copyStatus.textContent = note;
+    }
+
+    colorPills.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        colorPills.forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        selectedColor = btn.dataset.color;
+        renderPreview("");
+      });
+    });
+
+    charmPills.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const charm = btn.dataset.charm;
+        const idx = selectedCharms.indexOf(charm);
+        if (idx > -1) {
+          selectedCharms.splice(idx, 1);
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+          renderPreview("");
+        } else if (selectedCharms.length < 3) {
+          selectedCharms.push(charm);
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          renderPreview("");
+        } else {
+          renderPreview("Max 3 charms reached.");
+        }
+      });
+    });
+
+    petNameInput.addEventListener("input", () => {
+      const cleaned = sanitizeName(petNameInput.value);
+      if (petNameInput.value !== cleaned) petNameInput.value = cleaned;
+      renderPreview("");
+    });
+
+    resetBuilderBtn.addEventListener("click", () => {
+      selectedColor = DEFAULT_COLOR;
+      selectedCharms.length = 0;
+      petNameInput.value = "";
+      colorPills.forEach((b, i) => { b.classList.toggle("active", i === 0); b.setAttribute("aria-pressed", String(i === 0)); });
+      charmPills.forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+      renderPreview("Reset.");
+    });
+
+    copyOrderBtn.addEventListener("click", async () => {
+      const summary = `WafWaf.Co Custom Order — ${getBuilderSummary()}`;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(summary);
+        copyStatus.textContent = "Copied.";
+      } catch {
+        copyStatus.textContent = summary;
+      }
+    });
+
+    const reviews = [
+      { name: "Buttercream", img: "buttercream.jpg", text: "Cafe-Hopping Collar with Matcha Girlie Charm." },
+      { name: "Pookpik", img: "pookie.png", text: "Gelato Sunset Delights Necklace." },
+      { name: "Bongo", img: "bongo.png", text: "Classic Cafe-Hopping Scarf (can be folded for smaller necks)." },
+      { name: "Almond", img: "almond.png", text: "Gelato Sunset Delights Necklace." },
+      { name: "Rusty", img: "rusty.png", text: "Classic Cafe-Hopping Scarf." },
+      { name: "Stella", img: "stella.png", text: "Cafe-Hopping Collar with Charms (fits 1–2 charms)." }
+    ];
+
+    document.getElementById("reviewGrid").innerHTML = reviews
+      .map((r) => `
+        <div class="card review-card">
+          <div class="photo-frame"><img src="${r.img}" alt="Customer photo of ${r.name} wearing ${r.text}" loading="lazy" /></div>
+          <strong>${r.name}</strong>
+          <p class="mt-8 muted small">${r.text}</p>
+        </div>
+      `)
+      .join("");
+
+    const cafes = [
+      { name: "Serpens (Ekkamai 12)", notes: "All-day dining; indoor (stroller/carrier) & outdoor; little green area.", grass: true, parking: true },
+      { name: "COF AND COW (Nanglinchee)", notes: "Indoor (leash + stroller/carrier); no potty area; parking at Market Place Nanglinchee.", grass: false, parking: true },
+      { name: "Mood Merge Cafe", notes: "Indoor (stroller/carrier); lots of green + gated grass area for introverts.", grass: true, parking: true },
+      { name: "Paulette BKK", notes: "Indoor (carrier recommended for balcony); no potty area; parking 1 min away (50 THB/hr).", grass: false, parking: true },
+      { name: "Grandma’s Garden BKK", notes: "Indoor downstairs AC & outdoor seating; lots of green area.", grass: true, parking: true },
+      { name: "Thai Tiao (Ekkamai, Sukhumvit 63)", notes: "Indoor pet-friendly (stroller/carrier).", grass: false, parking: true },
+      { name: "Bagel Bade Bkk", notes: "Indoor (limited space; weekdays best) & outdoor seating; cute nearby shops.", grass: false, parking: true },
+      { name: "Sundy’s Cafe & Restaurant", notes: "Indoor (stroller/carrier); grass area; lots of free parking.", grass: true, parking: true },
+      { name: "Pref Cafe & Bar", notes: "Indoor (stroller/carrier); grass area; lots of free parking.", grass: true, parking: true },
+      { name: "Termtem Coffee Summer Hill (2FL)", notes: "BTS Phra Khanong; small breed w/ carrier (call ahead); parking at Summer Hill.", grass: false, parking: true },
+      { name: "R House (Bangkok, Pathum Thani)", notes: "Indoor & outdoor; grass area; lots of free parking.", grass: true, parking: true }
+    ];
+
+    const cafeFiltersEl = document.getElementById("cafeFilters");
+    const cafeGrid = document.getElementById("cafeGrid");
+
+    const filterDefs = [
+      { key: "all", label: "All", count: cafes.length },
+      { key: "grass", label: "Grass / Green Area", count: cafes.filter((c) => c.grass).length },
+      { key: "parking", label: "Parking Available", count: cafes.filter((c) => c.parking).length }
+    ];
+
+    cafeFiltersEl.innerHTML = filterDefs
+      .map((f, i) => `<button type="button" class="pill ${i === 0 ? "active" : ""}" data-filter="${f.key}" aria-pressed="${i === 0}">${f.label} (${f.count})</button>`)
+      .join("");
+
+    function renderCafes(filter) {
+      const filtered = cafes.filter((c) => (filter === "grass" ? c.grass : filter === "parking" ? c.parking : true));
+      cafeGrid.innerHTML = filtered
+        .map((c) => `<div class="card"><h3>${c.name}</h3><p class="cafe-meta">${c.notes}</p></div>`)
+        .join("");
+    }
+
+    cafeFiltersEl.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cafeFiltersEl.querySelectorAll(".pill").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        renderCafes(btn.dataset.filter);
+      });
+    });
+
+    renderCafes("all");
+  </script>
+</body>
+</html>
